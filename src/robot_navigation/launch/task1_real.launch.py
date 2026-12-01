@@ -24,6 +24,22 @@ def generate_launch_description():
         'cmd_vel_target', default_value='/robot1_ws/cmd_vel'
     )
 
+    tf_relay = Node(
+        package='topic_tools',
+        executable='relay',
+        name='tf_relay',
+        arguments=['/robot1_ws/tf', '/tf'],
+        output='screen',
+    )
+
+    tf_static_relay = Node(
+        package='topic_tools',
+        executable='relay',
+        name='tf_static_relay',
+        arguments=['/robot1_ws/tf_static', '/tf_static'],
+        output='screen',
+    )
+
     task1_launch = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
             os.path.join(pkg_robot_navigation, 'launch', 'task1_locomotion.launch.py')
@@ -40,5 +56,7 @@ def generate_launch_description():
     return LaunchDescription([
         declare_use_rviz,
         declare_cmd_vel_target,
+        tf_relay,
+        tf_static_relay,
         task1_launch,
     ])
