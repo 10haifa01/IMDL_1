@@ -82,7 +82,7 @@ def generate_launch_description():
         package='gazebo_ros',
         executable='spawn_entity.py',
         arguments=['-topic', 'robot_description', '-entity', 'create3_base',
-                '-x', '-0.48', '-y', '0.48', '-z', '0.05', '-Y', '0.0', '-timeout', '120'],
+                '-x', '0.50', '-y', '0.50', '-z', '0.05', '-Y', '3.1416', '-timeout', '120'],
         output='screen'
     )
     # Spawners for controllers
@@ -126,6 +126,7 @@ def generate_launch_description():
     )
 
     return LaunchDescription([
+        declare_world,
         set_model_path,
         no_online_models,
         robot_state_publisher_node,
