@@ -29,8 +29,10 @@ class DepthLocalizer:  # Renamed from DepthReader; removed (Node) inheritance
     def set_intrinsics(self, msg: CameraInfo):
         """Added: called by ColorDetectorNode.info_cb"""
         if self.fx is None:
+            # focal length
             self.fx = msg.k[0]
             self.fy = msg.k[4]
+            # optical center of camera
             self.cx = msg.k[2]
             self.cy = msg.k[5]
             self.node.get_logger().info("Camera intrinsics loaded in DepthLocalizer.")
@@ -64,6 +66,7 @@ class DepthLocalizer:  # Renamed from DepthReader; removed (Node) inheritance
         if not math.isfinite(depth) or depth <= 0:
             return None
 
+        # Pinhole back projection
         X = (u - self.cx) * depth / self.fx
         Y = (v - self.cy) * depth / self.fy
         Z = depth

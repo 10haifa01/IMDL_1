@@ -7,12 +7,13 @@
   <xacro:property name="mm" value="0.001"/>
 
   <!-- MEASUREMENTS FROM FUSION -->
-  <xacro:property name="lidar_x" value="0.497"/>    
-  <xacro:property name="lidar_z" value="199.83"/>   
-  <xacro:property name="cam_x"   value="205.697"/>    
-  <xacro:property name="cam_y"   value="0.0"/>    
-  <xacro:property name="cam_z"   value="63.83"/>    
-  <xacro:property name="cam_tilt_deg" value="0.0"/>  
+  <xacro:property name="lidar_x" value="24.00"/>
+  <xacro:property name="lidar_y" value="108.00"/>
+  <xacro:property name="lidar_z" value="-239.13"/>
+  <xacro:property name="cam_x"   value="205.697"/>
+  <xacro:property name="cam_y"   value="0.0"/>
+  <xacro:property name="cam_z"   value="63.83"/>
+  <xacro:property name="cam_tilt_deg" value="20.0"/>
 
   <!-- Mounts -->
   <link name="lidar_camera_mounts_link">
@@ -54,7 +55,7 @@
   <joint name="lidar_joint" type="fixed">
     <parent link="base_link"/>
     <child  link="lidar_link"/>
-    <origin xyz="${lidar_x*mm} 0 ${lidar_z*mm}" rpy="0 0 ${pi}"/>
+    <origin xyz="${lidar_x*mm} ${lidar_y*mm} ${lidar_z*mm}" rpy="0 0 ${pi}"/>
   </joint>
 
   <!-- Gazebo Ray Sensor Plugin for LiDAR -->
