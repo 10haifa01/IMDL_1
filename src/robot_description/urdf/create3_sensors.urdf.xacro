@@ -10,25 +10,10 @@
   <xacro:property name="lidar_x" value="24.00"/>
   <xacro:property name="lidar_y" value="108.00"/>
   <xacro:property name="lidar_z" value="-239.13"/>
-  <xacro:property name="cam_x"   value="205.697"/>
-  <xacro:property name="cam_y"   value="0.0"/>
-  <xacro:property name="cam_z"   value="63.83"/>
+  <xacro:property name="cam_x"   value="-149.18"/>
+  <xacro:property name="cam_y"   value="0.00"/>
+  <xacro:property name="cam_z"   value="-165.78"/>
   <xacro:property name="cam_tilt_deg" value="20.0"/>
-
-  <!-- Mounts -->
-  <link name="lidar_camera_mounts_link">
-    <visual>
-      <geometry>
-        <mesh filename="package://robot_description/meshes/lidar_camera_mounts.stl" scale="0.001 0.001 0.001"/>
-      </geometry>
-      <material name="mount_grey"><color rgba="0.4 0.4 0.4 1.0"/></material>
-    </visual>
-  </link>
-  <joint name="lidar_camera_mounts_joint" type="fixed">
-    <parent link="base_link"/>
-    <child  link="lidar_camera_mounts_link"/>
-    <origin xyz="0 0 0" rpy="0 0 0"/>
-  </joint>
 
   <!-- LIDAR LINK -->
   <link name="lidar_link">
