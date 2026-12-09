@@ -10,13 +10,13 @@
   <xacro:property name="mesh_z_offset" value="37.83"/>
 
   <!-- Sensor optical/scan-plane origins relative to base_link -->
-  <xacro:property name="lidar_x" value="0.497"/>
-  <xacro:property name="lidar_y" value="0.0"/>
-  <xacro:property name="lidar_z" value="199.83"/>
-  <xacro:property name="cam_x"   value="205.697"/>
-  <xacro:property name="cam_y"   value="0.0"/>
-  <xacro:property name="cam_z"   value="63.83"/>
-  <xacro:property name="cam_tilt_deg" value="20.0"/>
+  <xacro:property name="lidar_x" value="-24.00"/> 
+  <xacro:property name="lidar_y" value="-108.00"/>    
+  <xacro:property name="lidar_z" value="239.13"/>  
+  <xacro:property name="cam_x"   value="149.18"/>    
+  <xacro:property name="cam_y"   value="0.0"/>    
+  <xacro:property name="cam_z"   value="165.78"/>    
+  <xacro:property name="cam_tilt_deg" value="20.0"/>  
 
   <!-- Platform Link (shared CAD origin) -->
   <link name="platform_link">
