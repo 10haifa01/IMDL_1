@@ -7,7 +7,7 @@
   <xacro:property name="mm" value="0.001"/>
 
   <!-- Shared CAD origin Z-delta shift relative to Create 3 base_link -->
-  <xacro:property name="mesh_z_offset" value="-37.83"/>
+  <xacro:property name="mesh_z_offset" value="37.83"/>
 
   <!-- Sensor optical/scan-plane origins relative to base_link -->
   <xacro:property name="lidar_x" value="0.497"/>
@@ -18,19 +18,19 @@
   <xacro:property name="cam_z"   value="63.83"/>
   <xacro:property name="cam_tilt_deg" value="20.0"/>
 
-  <!-- Custom Base Link Overlay Mesh (shared CAD origin) -->
-  <link name="custom_base_link">
+  <!-- Platform Link (shared CAD origin) -->
+  <link name="platform_link">
     <visual>
       <origin xyz="0 0 ${mesh_z_offset*mm}" rpy="0 0 0"/>
       <geometry>
-        <mesh filename="package://robot_description/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+        <mesh filename="package://robot_description/meshes/platform.stl" scale="0.001 0.001 0.001"/>
       </geometry>
-      <material name="chassis_grey"><color rgba="0.3 0.3 0.3 1.0"/></material>
+      <material name="platform_grey"><color rgba="0.35 0.35 0.35 1.0"/></material>
     </visual>
   </link>
-  <joint name="custom_base_joint" type="fixed">
+  <joint name="platform_joint" type="fixed">
     <parent link="base_link"/>
-    <child  link="custom_base_link"/>
+    <child  link="platform_link"/>
     <origin xyz="0 0 0" rpy="0 0 0"/>
   </joint>
 
@@ -45,21 +45,13 @@
     </visual>
   </link>
   <joint name="arm_base_joint" type="fixed">
-    <parent link="base_link"/>
+    <parent link="platform_link"/>
     <child  link="arm_base_link"/>
     <origin xyz="0 0 0" rpy="0 0 0"/>
   </joint>
 
-  <!-- LIDAR LINK -->
+  <!-- LIDAR LINK (sensor frame only, no STL visual) -->
   <link name="lidar_link">
-    <visual>
-      <!-- Shift STL back from lidar_joint so the shared-origin mesh aligns with base_link -->
-      <origin xyz="${lidar_x*mm} ${lidar_y*mm} ${(mesh_z_offset - lidar_z)*mm}" rpy="0 0 ${pi}"/>
-      <geometry>
-        <mesh filename="package://robot_description/meshes/lidar.stl" scale="0.001 0.001 0.001"/>
-      </geometry>
-      <material name="lidar_dark"><color rgba="0.2 0.2 0.2 1.0"/></material>
-    </visual>
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0"/>
       <geometry>
@@ -73,7 +65,6 @@
     </inertial>
   </link>
 
-  <!-- Keep lidar_joint at the actual scan plane so /scan rays emit from the sensor center -->
   <joint name="lidar_joint" type="fixed">
     <parent link="base_link"/>
     <child  link="lidar_link"/>
@@ -118,7 +109,7 @@
     </sensor>
   </gazebo>
 
-  <!-- Camera: official D455 model (keep at optical center for accurate depth/RGB projection) -->
+  <!-- Camera: official D455 model -->
   <xacro:arg name="sim" default="true"/>
   <xacro:include filename="$(find realsense2_description)/urdf/_d455.urdf.xacro"/>
   <xacro:sensor_d455 parent="base_link" name="camera" use_nominal_extrinsics="$(arg sim)">
