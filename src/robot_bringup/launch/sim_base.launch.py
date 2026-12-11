@@ -16,6 +16,7 @@ def generate_launch_description():
     pkg_robot_bringup = get_package_share_directory('robot_bringup')
     pkg_gazebo_ros = get_package_share_directory('gazebo_ros')
     pkg_create3_description = get_package_share_directory('irobot_create_description')
+    pkg_realsense_description = get_package_share_directory('realsense2_description')
     declare_world = DeclareLaunchArgument(
         'world',
         default_value='maze.world',
@@ -39,8 +40,9 @@ def generate_launch_description():
     # Gazebo model paths
     desc_model_path = str(Path(pkg_robot_description).parent.resolve())
     create3_model_path = str(Path(pkg_create3_description).parent.resolve())
+    realsense_model_path = str(Path(pkg_realsense_description).parent.resolve())
     existing = os.environ.get('GAZEBO_MODEL_PATH', '')
-    gazebo_model_path = f"{desc_model_path}:{create3_model_path}" + (':' + existing if existing else '')
+    gazebo_model_path = f"{desc_model_path}:{create3_model_path}:{realsense_model_path}" + (':' + existing if existing else '')
     set_model_path = SetEnvironmentVariable('GAZEBO_MODEL_PATH', gazebo_model_path)
     no_online_models = SetEnvironmentVariable('GAZEBO_MODEL_DATABASE_URI', '')
 
