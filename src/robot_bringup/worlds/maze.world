@@ -26,7 +26,7 @@
     <!-- Obstacle 2: Blue cylinder in top-left corner in front of spawn (20 cm diameter, radius 0.10m) -->
     <model name="cylinder_obstacle_2">
       <static>true</static>
-      <pose>-0.40 0.25 0.2 0 0 0</pose>
+      <pose>-0.40 0.16 0.2 0 0 0</pose>
       <link name="link">
         <collision name="collision">
           <geometry><cylinder><radius>0.10</radius><length>0.4</length></cylinder></geometry>
