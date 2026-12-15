@@ -78,7 +78,7 @@ def generate_launch_description():
         condition=IfCondition(use_rviz),
         arguments=[
             '-d',
-            os.path.join(pkg_nav2_bringup, 'rviz', 'nav2_default_view.rviz'),
+            os.path.join(pkg_robot_navigation, 'rviz', 'nav_robot.rviz'),
         ],
         parameters=[{'use_sim_time': use_sim_time}],
         output='screen',
