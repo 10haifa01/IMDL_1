@@ -8,11 +8,12 @@
 
   <!-- Shared CAD origin Z-delta shift relative to Create 3 base_link -->
   <xacro:property name="mesh_z_offset" value="37.83"/>
+  <xacro:property name="lidar_mount_z_shift" value="6.0"/>
 
   <!-- Sensor optical/scan-plane origins relative to base_link -->
   <xacro:property name="lidar_x" value="-24.00"/> 
   <xacro:property name="lidar_y" value="-108.00"/>    
-  <xacro:property name="lidar_z" value="239.13"/>  
+  <xacro:property name="lidar_z" value="${239.13 + lidar_mount_z_shift}"/> 
   <xacro:property name="cam_x"   value="155.0"/>    
   <xacro:property name="cam_y"   value="0.0"/>    
   <xacro:property name="cam_z"   value="150.0"/>    
@@ -60,7 +61,28 @@
     <origin xyz="0 0 0" rpy="0 0 0"/>
   </joint>
 
-  <!-- LIDAR LINK (sensor frame only, no STL visual) -->
+  <!-- LiDAR Stand & Podium Link (shared CAD origin) -->
+  <link name="lidar_stand_podium_link">
+    <visual>
+      <origin xyz="0 0 ${(mesh_z_offset + lidar_mount_z_shift)*mm}" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://robot_description/meshes/LiDARStand_Podium_STL.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="stand_grey"><color rgba="0.3 0.3 0.3 1.0"/></material>
+    </visual>
+    <inertial>
+      <mass value="0.001"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <inertia ixx="0.0005" ixy="0" ixz="0" iyy="0.0005" iyz="0" izz="0.0005"/>
+    </inertial>
+  </link>
+  <joint name="lidar_stand_podium_joint" type="fixed">
+    <parent link="base_link"/>
+    <child  link="lidar_stand_podium_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <!-- LIDAR LINK (lidar.stl visual recessed into mount pocket) -->
   <link name="lidar_link">
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0"/>
@@ -74,12 +96,12 @@
       <inertia ixx="0.00005" ixy="0" ixz="0" iyy="0.00005" iyz="0" izz="0.00008"/>
     </inertial>
     <visual>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
-      <geometry>
-        <cylinder radius="0.038" length="0.04"/>
-      </geometry>
-      <material name="lidar_black"><color rgba="0.1 0.1 0.1 1.0"/></material>
-    </visual>
+    <origin xyz="0 0 ${-29.80*mm}" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://robot_description/meshes/lidar.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="lidar_black"><color rgba="0.1 0.1 0.1 1.0"/></material>
+  </visual>
   </link>
 
   <joint name="lidar_joint" type="fixed">
